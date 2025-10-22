@@ -1,0 +1,301 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f5f5;
+  color: #333;
+  overflow-x: hidden;
+}
+
+header {
+  background: url("./images/logo-site-r9.jpg") no-repeat center center
+  background-size: cover;
+  color: #fff;
+  text-align: center;
+  padding: 100px 80px;
+  position: relative;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  /* Adiciona uma camada escura para melhorar a legibilidade */
+  z-index: 1;
+}
+
+header h1,
+header p {
+  position: relative;
+  z-index: 2;
+  /* Garante que o texto fique acima da camada escura */
+}
+
+header h1 {
+  font-size: 3em;
+  font-weight: 700;
+  text-align: left;
+  margin-left: 70px;
+  transition: 0.4ms;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 1.2em;
+  text-align: left;
+  margin-left: 70px;
+}
+
+.descricao {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+}
+
+.descricao p {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.descricao strong {
+  color: #b30000;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  color: #666;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.card h3 {
+  color: #b30000;
+  margin-bottom: 10px;
+}
+
+.indicadores {
+  background: linear-gradient(135deg, #111, #b30000);
+  color: #fff;
+  text-align: center;
+  padding: 60px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.indicadores.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s ease;
+}
+
+.indicador {
+  flex: 1 1 250px;
+  font-size: 1.2em;
+}
+
+.indicador h2 {
+  font-size: 2.5em;
+  color: #fff;
+}
+
+.qualidade {
+  background: #fff;
+  padding: 70px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.qualidade.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s ease;
+}
+
+.qualidade h2 {
+  color: #b30000;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.qualidade p {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.comentarios {
+  background-color: #f9f9f9;
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.comentarios h2 {
+  color: #b30000;
+  font-size: 2em;
+  margin-bottom: 40px;
+}
+
+.comentario {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 15px auto;
+  max-width: 800px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  position: relative;
+}
+
+.comentario::before {
+  content: "★ ★ ★ ★ ★";
+  color: #fbc02d;
+  font-size: 1.1em;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+}
+
+.comentario p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.comentario span {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.faq-section {
+  background-color: #fff;
+  padding: 60px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.faq-section.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s ease;
+}
+
+.faq-section h2 {
+  color: #b30000;
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+details {
+  max-width: 800px;
+  margin: 10px auto;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+summary {
+  font-weight: bold;
+  color: #111;
+  font-size: 1.1em;
+}
+
+details[open] summary {
+  color: #b30000;
+}
+
+.btn-contato,
+.btn-ajuda {
+  position: fixed;
+  bottom: 25px;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 25px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.btn-contato {
+  right: 25px;
+  background-color: #25d366;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-ajuda {
+  left: 25px;
+  background-color: #008b56;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-contato:hover {
+  background-color: #1da851;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.btn-ajuda:hover {
+  background-color: #007a4c;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+footer {
+  background-color: #111;
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 0.9em;
+}
